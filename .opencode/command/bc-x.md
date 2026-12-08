@@ -1,5 +1,5 @@
 ---
-description: "Brutal Crafter: Auditoria de codebase & riscos arquiteturais"
+description: "Brutal Crafter v3.0.0: Auditoria Proof-of-Failure (/bc-x)"
 ---
 
-Execute o `/bc-x` do brutal-crafter para $ARGUMENTS. Realize ingestão com repomix ou fallback nativo, analise memory leaks, concorrência, timeouts e anti-patterns com base nos livros clássicos de `agent-rules-books/` e apresente nos 4 pilares com estilo ADHD.
+Execute `/bc-x` do `brutal-crafter` v3.0.0 para: $ARGUMENTS. Carregue `SKILL.md` e `workflows/bc-x.md` sob demanda, aplique o Gate Proof-of-Failure (`P0`–`P3`), salve `00-audit.md` em `.docs/brutal-crafter/YYYYMMDD-<slug>/` e finalize com bloco bash Zero-Placeholder.

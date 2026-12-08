@@ -1,0 +1,11 @@
+{
+  "$comment": "Copie para .docs/brutal-crafter/jira.local.json (adicione ao .gitignore) ou ~/.config/brutal-crafter/jira.json",
+  "project_key": "PROJ",
+  "issue_type": "Task",
+  "assignee_id": "<jira-account-id-opcional>",
+  "components": [],
+  "labels": [
+    "brutal-crafter"
+  ],
+  "custom_fields": {}
+}

@@ -1,38 +1,27 @@
 ---
 name: bc-dev
-description: Brutal Crafter - Diretrizes técnicas ou execução prática hands-on (-e) de tarefas persistidas em .docs/brutal-crafter/. Implementa código, roda testes e fecha o checklist (- [x]). Use /bc-dev [-s|-d|-e] <TASK-ID>.
+description: Brutal Crafter v3.0.0 — Execução hands-on real com testes EARS (padrão = executar), modo consultivo (--dry), Modo Agêntico 6 etapas (--auto) com Circuit Breaker e retomada híbrida (--resume). Acione via /bc-dev ou ao implementar tasks do workspace ativo.
+license: CC-BY-4.0
+metadata:
+  version: 3.0.0
+  delegates_to: brutal-crafter
 ---
 
-# Brutal Crafter: `/bc-dev` — Diretrizes & Execução Hands-on
+# `/bc-dev` — Roteador de Execução (Modo Pessoa & Modo Agêntico)
 
-Consome o arquivo `.docs/brutal-crafter/tasks_*.md` mais recente. No modo `-s` ou `-d`, fornece orientações técnicas cirúrgicas. No modo **`-e` (Execute)**, codifica autonomamente a tarefa, executa as suítes de testes automatizados e marca o checklist como concluído (`- [x]`).
+Wrapper fino de delegação para o núcleo `brutal-crafter` v3.0.0. **Proibido implementar ou alterar código de memória sem ler os arquivos abaixo.**
 
----
+## Protocolo de Roteamento
 
-## ⚡ Formato de Invocação
+1. **Resolver `[SKILL_DIR]` (diretório, nunca o arquivo):** a partir do diretório onde este arquivo reside (NÃO do `cwd` do projeto alvo), localizar a pasta raiz que contém `SKILL.md` testando nesta ordem:
+   - `../brutal-crafter`
+   - `../..` *(uso dentro do repositório fonte)*
+   - Se nenhum existir, **abortar imediatamente** exibindo o erro em linha única (`Localização | Causa-Raiz | Correção`).
+2. **Carregamento enxuto:** ler apenas `[SKILL_DIR]/SKILL.md` e o workflow correspondente:
+   - Com `--auto`: `[SKILL_DIR]/workflows/bc-dev-auto.md`
+   - Sem `--auto`: `[SKILL_DIR]/workflows/bc-dev-human.md`
+3. **Delegação total:** executar o fluxo definido no workflow carregado, deixando que ele carregue sob demanda `references/`, `integrations/`, `templates/` e (no `--auto` sem `--resume`) `workflows/bc-craft.md` somente após validar os argumentos.
 
-```text
-/bc-dev [-s | -d | -e] <TASK-ID>
-```
-
-- **`-s` (⚡ Quick / Padrão):** Diretrizes objetivas de código em 1 minuto.
-- **`-d` (🔬 Deep Dive):** Snippets completos, tratativas de exceção e assinaturas de tipos.
-- **`-e` (🚀 Execute / Hands-on):** Implementação ativa no repositório. O agente cria/edita os arquivos, executa a suíte de testes de validação (`dotnet test`, `pytest`, `npm test`, etc.) e altera o checklist de `- [ ]` para `- [x]` no arquivo de tarefas em disco.
-- *(Aliases: `/bt-dev`)*
-
----
-
-## 🛡️ Regras de Ferro de Execução Hands-on (`-e`)
-
-1. **Never Break Userspace:** Não quebre contratos públicos nem comportamento existente.
-2. **Migrations Idempotentes & Reversíveis:** Todo script de banco deve ter script de reversão e checagens `IF NOT EXISTS` / `IF EXISTS`.
-3. **Validação Obrigatória:** Execute a suíte de testes do projeto antes e depois da implementação.
-4. **Fechamento no Markdown:** Ao concluir e validar os testes com sucesso, abra o arquivo `.docs/brutal-crafter/tasks_*.md` e marque a tarefa com `- [x]`.
-5. **Alterações na Working Tree:** Mantenha as modificações nos arquivos de trabalho para inspeção do desenvolvedor. Nunca execute `git commit` sem ordem explícita.
-
----
-
-## 👉 Próximo Passo Obrigatório (Call to Action)
-
-Termine a resposta com:
-`👉 Próximo passo recomendado: /bc-dev -e [próxima TASK] ou /bc-task --status para revisar o progresso total.`
+## Assinatura Aceita
+`/bc-dev [-s | -d] [--dry] [--auto] [--resume] [--allow-db] [--allow-git] [--allow-push] [--allow-jira] [<TASK-ID> | <PROJ-123> | <demanda>]`
+- Sem argumentos: seguir a regra de invocação vazia do `/bc-dev` em `[SKILL_DIR]/SKILL.md`.
