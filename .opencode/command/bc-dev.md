@@ -1,5 +1,5 @@
 ---
-description: "Brutal Crafter: Diretrizes técnicas ou execução hands-on (-e) com validação e checklist"
+description: "Brutal Crafter v3.0.0: Execução real com testes EARS, --dry, --auto e --resume (/bc-dev)"
 ---
 
-Execute o `/bc-dev` do brutal-crafter para $ARGUMENTS. Consulte o arquivo mais recente em `.docs/brutal-crafter/`. Se no modo `-e`, implemente os arquivos com código limpo, execute testes automatizados e atualize o checklist para `- [x]` no markdown em disco.
+Execute `/bc-dev` do `brutal-crafter` v3.0.0 para: $ARGUMENTS. Carregue `SKILL.md` e `workflows/bc-dev-auto.md` (com `--auto`) ou `workflows/bc-dev-human.md` (Modo Pessoa). Respeite segurança granular e hard-blocks, valide com build e testes reais, atualize `02-tasks.md` + `03-dev-log.md` e finalize com bloco bash Zero-Placeholder.

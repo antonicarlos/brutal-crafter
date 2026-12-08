@@ -1,5 +1,5 @@
 ---
-description: "Brutal Crafter: Planejamento 4 Pilares + Tarefas em disco + Jira MCP em 1 passo"
+description: "Brutal Crafter v3.0.0: Plano 4 Pilares + Tasks EARS + Jira idempotente (/bc-craft)"
 ---
 
-Execute o `/bc-craft` do brutal-crafter para $ARGUMENTS. Gere os 4 pilares arquiteturais, decomponha em tarefas atômicas com critérios EARS, salve em `.docs/brutal-crafter/tasks_DD-MM-YYYY.md` e sincronize no Jira se houver flag `-j`.
+Execute `/bc-craft` do `brutal-crafter` v3.0.0 para: $ARGUMENTS. Carregue `SKILL.md` e `workflows/bc-craft.md` (e `integrations/jira-mcp.md` somente se houver `-j` ou chave Jira), salve `01-plan.md` e `02-tasks.md` completos em `.docs/brutal-crafter/YYYYMMDD-<slug>/` e finalize com bloco bash Zero-Placeholder.

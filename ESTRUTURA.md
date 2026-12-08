@@ -1,79 +1,64 @@
-# 📦 Estrutura e Requisitos da Pasta `brutal-crafter` (v2.3.0)
+# 📦 Estrutura da Skill `brutal-crafter` (v3.0.0 — Progressive Disclosure)
 
-Este documento define os componentes mandatórios e a arquitetura de arquivos da skill **`brutal-crafter`**, projetada para cobrir o ciclo completo de engenharia de software de ponta a ponta (**Auditoria ➔ Arquitetura ➔ Sincronização Jira ➔ Desenvolvimento Hands-on & Testes**) de forma **100% autônoma, autocontida e portátil** em qualquer assistente de IA (**Google Antigravity**, **Claude Code**, **OpenCode**, **Cursor**, **Windsurf**, **Gemini CLI**, **Codex**, **Copilot**, **Cline/Roo**, **Aider** ou **Continue**).
+Arquitetura modular sob demanda: o núcleo (`SKILL.md`, < 120 linhas) atua como roteador, guardrails e contrato central, carregando workflows, integrações, referências e templates apenas quando acionados.
 
 ---
 
-## 🗂️ Árvore de Arquivos Mandatória
+## 🗂️ Árvore de Arquivos
 
 ```text
 brutal-crafter/
-├── SKILL.md                 # [MANDATÓRIO] Cérebro da skill e comando principal /brutal-crafter
-├── skills/                  # [COMANDOS COMO SKILLS] Registra /bc-* no autocomplete do Antigravity
-│   ├── bc-craft/SKILL.md    # /bc-craft (Planejamento 4 pilares + tarefas + Jira em 1 passo)
-│   ├── bc-x/SKILL.md        # /bc-x (Auditoria de codebase e varredura de riscos)
-│   ├── bc-plan/SKILL.md     # /bc-plan (Requisitos e arquitetura em 4 pilares)
-│   ├── bc-task/SKILL.md     # /bc-task (Detalhamento atômico de tarefas - [ ])
-│   └── bc-dev/SKILL.md      # /bc-dev (Diretrizes e execução hands-on -e com testes e checklist)
-├── commands/                # [AUTOMAÇÃO CLI] Comandos .toml para Antigravity CLI e Gemini CLI
-│   ├── bc-craft.toml
+├── SKILL.md                         # Core enxuto (100 linhas): Persona, Paths, Topo Determinístico,
+│                                    # Roteador dos 3 Comandos, Segurança/Hard-Blocks e Rodapé Zero-Placeholder
+├── workflows/                       # Carregados sob demanda por comando
+│   ├── bc-x.md                      # /bc-x (Auditoria Proof-of-Failure, P0-P3, --diff)
+│   ├── bc-craft.md                  # /bc-craft (4 Pilares + IN/OUT + Mini-ADR + 6 Eixos no -d + Tasks EARS)
+│   ├── bc-dev-human.md              # /bc-dev (Modo Pessoa, --dry, --resume)
+│   └── bc-dev-auto.md               # /bc-dev --auto (Modo Agêntico 6 etapas + Circuit Breaker + DoD)
+├── integrations/
+│   └── jira-mcp.md                  # Carregado SOMENTE com -j, --allow-jira ou chave Jira (PROJ-123)
+├── references/
+│   ├── engineering-rules.md         # Regras por stack + concorrência + resiliência + gotchas + checklist pré-merge
+│   └── books-routing.md             # Roteamento sob demanda para [RULES_BOOKS_DIR]/*.nano.md com fallback
+├── templates/
+│   ├── 00-audit.tpl.md
+│   ├── 01-plan.tpl.md
+│   ├── 02-tasks.tpl.md
+│   ├── 03-dev-log.tpl.md
+│   └── jira.example.json            # Esquema portável sem segredos/IDs corporativos
+├── skills/                          # Wrappers enxutos para autocomplete (/bc-x, /bc-craft, /bc-dev)
+│   ├── bc-x/SKILL.md
+│   ├── bc-craft/SKILL.md
+│   └── bc-dev/SKILL.md
+├── commands/                        # Comandos .toml para Gemini CLI / Antigravity CLI
 │   ├── bc-x.toml
-│   ├── bc-plan.toml
-│   ├── bc-task.toml
+│   ├── bc-craft.toml
 │   ├── bc-dev.toml
 │   └── brutal-crafter.toml
-├── .opencode/               # [OPENCODE CLI] Comandos slash nativos para OpenCode
-│   └── command/
-│       ├── bc-craft.md
-│       ├── bc-x.md
-│       ├── bc-plan.md
-│       ├── bc-task.md
-│       ├── bc-dev.md
-│       └── brutal-crafter.md
-├── agent-rules-books/       # [MANDATÓRIO] Base de conhecimento técnico (14 livros de engenharia com versões .nano.md)
-│   ├── a-philosophy-of-software-design/
-│   ├── clean-architecture/
-│   ├── clean-code/
-│   ├── code-complete/
-│   ├── designing-data-intensive-applications/
-│   ├── domain-driven-design/
-│   ├── domain-driven-design-distilled/
-│   ├── implementing-domain-driven-design/
-│   ├── patterns-of-enterprise-application-architecture/
-│   ├── refactoring/
-│   ├── refactoring-guru/
-│   ├── release-it/
-│   ├── the-pragmatic-programmer/
-│   └── working-effectively-with-legacy-code/
-├── scripts/                 # [SCRIPTS DE AUTOMAÇÃO] Instaladores multiagente
-│   ├── install.sh           # Script de instalação para Linux / macOS / WSL
-│   └── install.ps1          # Script de instalação para Windows (PowerShell)
-├── README.md                # [APOIO HUMANO] Guia de comandos v2.3.0, instalação multi-agente e exemplos
-└── ESTRUTURA.md             # [ESTE ARQUIVO] Especificação técnica dos requisitos da pasta
-```
-
-Além disso, ao executar as tarefas, a skill gerencia automaticamente o diretório de persistência de contexto:
-```text
-.docs/brutal-crafter/
-└── tasks_DD-MM-YYYY.md      # [GERADO POR /bc-craft ou /bc-task] Arquivo com formato checklist (- [ ] / - [x]) e fidelidade total
+├── .opencode/command/               # Comandos slash nativos para OpenCode
+│   ├── bc-x.md
+│   ├── bc-craft.md
+│   ├── bc-dev.md
+│   └── brutal-crafter.md
+├── agent-rules-books/               # Base opcional de 14 livros (.nano.md) com fallback silencioso
+├── scripts/
+│   ├── install.sh                   # Instalador Linux / macOS / WSL
+│   └── install.ps1                  # Instalador Windows (PowerShell)
+├── README.md
+└── ESTRUTURA.md
 ```
 
 ---
 
-## 🔍 Detalhamento dos Componentes
+## 📁 Workspace Gerado no Repositório Alvo
 
-1. **Comandos Individuais Registrados (`skills/bc-*/`):**
-   - No Google Antigravity e assistentes modernos, cada comando slash exibido no autocomplete (`/bc-craft`, `/bc-x`, `/bc-plan`, `/bc-task`, `/bc-dev`) é registrado como uma skill dedicada na pasta de skills do assistente, garantindo autocompletion instantâneo ao digitar `/`.
-2. **`SKILL.md` (Mandatório — O Cérebro Principal):**
-   - Comandos oficiais: `/bc-x`, `/bc-plan`, `/bc-task`, `/bc-craft`, `/bc-dev` *(com compatibilidade retroativa para `/bt-*`)*.
-   - Flags: `-s` (Quick), `-d` (Deep), `-e` (Execute hands-on), `-j` (Jira sync), `--status` (painel de progresso).
-   - Gestão ativa de ritmo (seletor em 2 linhas, expansão rápida `-d`).
-   - Os 4 pilares: Problema, Solução, Riscos e Melhorias.
-   - Checklist dinâmico com fechamento automático no markdown (`- [ ]` ➔ `- [x]`).
-3. **`agent-rules-books/` (Mandatório — Base de Conhecimento):**
-   - 14 livros clássicos de engenharia.
-   - Política de leitura sob demanda (carrega apenas `.nano.md` < 50 linhas por assunto, prevenindo sobrecarga de tokens).
-4. **Resiliência de Integrações:**
-   - Fallback nativo para `/bc-x` caso `npx repomix` não esteja disponível.
-   - Parametrização e tratamento atômico de falha para o Jira MCP.
-   - Segurança de banco e migrações (idempotência e reversão obrigatória).
+```text
+.docs/brutal-crafter/
+├── .active                          # Apenas o slug ativo (ex: 20261208-webhook-pix)
+├── jira.local.json                  # (gitignored) Metadados locais do Jira
+└── YYYYMMDD-<slug>/
+    ├── 00-audit.md                  # Saída do /bc-x
+    ├── 01-plan.md                   # Saída do /bc-craft
+    ├── 02-tasks.md                  # Checklist único: [ ], [x], [!]
+    └── 03-dev-log.md                # Saída do /bc-dev (evidências reais + Matriz DoD + Veredito Binário)
+```
