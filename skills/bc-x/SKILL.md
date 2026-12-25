@@ -1,9 +1,9 @@
 ---
 name: bc-x
 description: Brutal Crafter v3.0.0 — Auditoria Proof-of-Failure de codebase, subdiretório ou diff local (--diff) com severidade P0-P3 e persistência em .docs/brutal-crafter/YYYYMMDD-<slug>/00-audit.md. Acione via /bc-x ou ao solicitar auditoria técnica de riscos.
-license: CC-BY-4.0
+license: Apache-2.0
 metadata:
-  version: 3.0.0
+  version: 3.0.1
   delegates_to: brutal-crafter
 ---
 

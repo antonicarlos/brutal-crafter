@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  hygiene:
+    name: Hygiene & Contracts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Block forbidden tracked files
+        run: |
+          forbidden=$(git ls-files '*:Zone.Identifier' '.env' '.env.*' 'jira.local.json' '**/jira.local.json' '.vscode/**')
+          if [[ -n "$forbidden" ]]; then
+            echo "Forbidden files tracked in git:"
+            echo "$forbidden"
+            exit 1
+          fi
+
+      - name: Verify SKILL.md scope (root + skills/bc-*/ only)
+        run: |
+          extra=$(git ls-files '**/SKILL.md' | grep -Ev '^skills/bc-(x|craft|dev)/SKILL\.md$' || true)
+          if [[ -n "$extra" ]]; then
+            echo "Unexpected SKILL.md files found:"
+            echo "$extra"
+            exit 1
+          fi
+
+      - name: Verify .nano.md files are under 50 lines
+        run: |
+          fail=0
+          while IFS= read -r f; do
+            lines=$(wc -l < "$f")
+            if (( lines >= 50 )); then
+              echo "$f has $lines lines (must be < 50)"
+              fail=1
+            fi
+          done < <(git ls-files 'agent-rules-books/*/*.nano.md')
+          exit "$fail"
+
+      - name: Verify Apache-2.0 license consistency
+        run: |
+          if git grep -ni 'CC-BY-4\.0' -- ':!.github/workflows/ci.yml'; then
+            echo "Found outdated CC-BY-4.0 reference(s) above."
+            exit 1
+          fi
+
+      - name: ShellCheck install.sh
+        run: shellcheck scripts/install.sh
+
+      - name: Validate JSON and TOML syntax
+        run: |
+          python3 -m json.tool templates/jira.example.json > /dev/null
+          python3 - <<'PY'
+          import glob, tomllib
+          for path in sorted(glob.glob("commands/*.toml")):
+              with open(path, "rb") as fh:
+                  tomllib.load(fh)
+              print(f"OK: {path}")
+          PY

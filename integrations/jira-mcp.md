@@ -6,7 +6,7 @@ Carregue este arquivo **SOMENTE** quando a invocação contiver `-j`, `--allow-j
 
 ## 1. Resolução de Configuração (Precedência Estrita — Zero Hardcoding)
 
-Esta skill é `CC-BY-4.0` e 100% portável. **É estritamente proibido** assumir projetos, IDs de usuário, squads ou `customfield_*` hardcoded.
+Esta skill é `Apache-2.0` e 100% portável. **É estritamente proibido** assumir projetos, IDs de usuário, squads ou `customfield_*` hardcoded.
 
 Para operações de escrita (`-j` ou `--allow-jira`), resolva os metadados seguindo **exatamente esta precedência**:
 

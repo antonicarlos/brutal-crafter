@@ -1,0 +1,19 @@
+# Metadados NTFS/WSL e SO
+*:Zone.Identifier
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Runtime / local da própria skill
+.docs/brutal-crafter/
+jira.local.json
+.env
+.env.*
+
+# Temporários
+*.tmp
+*.log
+brutal-crafter-core.md
