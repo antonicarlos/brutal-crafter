@@ -14,11 +14,15 @@ Resolva o caminho base na ordem abaixo — **nunca** assuma que `agent-rules-boo
 
 ---
 
-## 2. Política de Leitura
+## 2. Política de Leitura em 3 Níveis (Progressive Disclosure)
 
-1. **Padrão Obrigatório:** Ler **apenas** o arquivo `.nano.md` (< 50 linhas) dos 1 ou 2 livros estritamente ligados ao problema atual.
-2. **Acervo Completo Opcional:** O repositório distribui apenas os resumos `.nano.md` para manter a instalação enxuta. Se o usuário configurar `BRUTAL_CRAFTER_BOOKS_DIR` apontando para um acervo externo com arquivos estendidos, eles podem ser consultados apenas em dilemas arquiteturais complexos (modo `-d`).
-3. **Proibição Absoluta:** Nunca carregar todos os 14 livros simultaneamente na janela de contexto.
+1. **Tier 1 — `*.nano.md` (incluído no repositório):** Carregado em `-s` (Quick), `/bc-dev` padrão e checklists rápidos.
+2. **Tier 2 — `*.mini.md` (opcional via `BRUTAL_CRAFTER_BOOKS_DIR`):** Carregado em `-d` (Deep) no `/bc-x`, `/bc-craft` e Mini-ADR quando o acervo externo estiver configurado.
+3. **Tier 3 — `*.md` completo (opcional via `BRUTAL_CRAFTER_BOOKS_DIR`):** Consulta cirúrgica por seção (`grep '^#'` antes de ler) apenas em decisões arquiteturais complexas ou solicitação explícita.
+4. **Teto por Rodada:** Máximo **1–2 livros** no modo `-s` e **2–3 livros** no modo `-d`. Nunca carregue todos os 14 livros simultaneamente.
+5. **Hierarquia Explícita de Conflito:**
+   - **APOSD** e **YAGNI** vencem fragmentação prematura / excesso de camadas.
+   - **Never Break Userspace** e **Release It!** vencem refatoração estética em código legado.
 
 ---
 

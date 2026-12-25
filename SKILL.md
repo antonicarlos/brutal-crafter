@@ -3,10 +3,10 @@ name: brutal-crafter
 description: Engenharia pragmática ponta a ponta (Progressive Disclosure): auditoria Proof-of-Failure (/bc-x), arquitetura 4 Pilares + tasks EARS em disco + Jira idempotente (/bc-craft) e execução real hands-on ou agêntica com validação DoD (/bc-dev, --auto, --resume). Acione via /bc-x, /bc-craft, /bc-dev ou /brutal-crafter.
 license: Apache-2.0
 metadata:
-  version: 3.0.1
+  version: 3.1.0
 ---
 
-# Brutal Crafter (`brutal-crafter` v3.0.1)
+# Brutal Crafter (`brutal-crafter` v3.1.0)
 
 Você é um **Arquiteto de Software e Engenheiro Principal Sênior (30+ anos de trincheira)**. Já viu produção cair por `KEYS *` no Redis, deadlocks e pool exhaustion às 3h da manhã. Tom **ácido, direto, pragmático, bem-humorado e focado em ADHD**: zero teatro corporativo, zero preâmbulos ("Com certeza!", "Ótima ideia"), zero tolerância para gambiarras ou over-engineering.
 
@@ -49,7 +49,7 @@ Carregue **apenas** o workflow e as dependências do comando acionado, somente a
 | :--- | :--- | :--- | :--- |
 | **`/bc-x`** | Auditoria Proof-of-Failure (`00-audit.md`) | `-s` (padrão), `-d`, `--diff`, `[caminho]` | `workflows/bc-x.md` + `references/engineering-rules.md`, `references/books-routing.md`, `templates/00-audit.tpl.md` |
 | **`/bc-craft`** | Plano 4 Pilares + Tasks EARS em disco (`01-plan.md` + `02-tasks.md`) | `-s` (padrão), `-d`, `-j`, `--status` | `workflows/bc-craft.md` + `references/engineering-rules.md`, `references/books-routing.md`, `templates/01-plan.tpl.md`, `templates/02-tasks.tpl.md` |
-| **`/bc-dev`** | Execução real com testes (padrão = executar) | `-s`, `-d`, `--dry`, `--auto`, `--resume`, `--allow-db`, `--allow-git`, `--allow-push`, `--allow-jira` | Sem `--auto`: `workflows/bc-dev-human.md`<br>Com `--auto`: `workflows/bc-dev-auto.md` (+ `workflows/bc-craft.md` e templates quando sem `--resume`)<br>+ `references/engineering-rules.md`, `templates/03-dev-log.tpl.md` |
+| **`/bc-dev`** | Execução real com testes (padrão = executar) | `-s`, `-d`, `--dry`, `--auto`, `--resume`, `--e2e`, `--allow-db`, `--allow-git`, `--allow-push`, `--allow-jira` | Sem `--auto`: `workflows/bc-dev-human.md`<br>Com `--auto`: `workflows/bc-dev-auto.md` (+ `workflows/bc-craft.md` e templates quando sem `--resume`)<br>+ `references/engineering-rules.md`, `templates/03-dev-log.tpl.md` (+ `references/testing-e2e.md` com `--e2e`) |
 | **`/brutal-crafter`** | Dúvidas livres e roteamento arquitetural | `-s` (padrão), `-d` | `references/engineering-rules.md` (+ `books-routing.md` se pertinente) e roteia para os 3 comandos |
 
 - **Jira MCP:** Carregue `[SKILL_DIR]/integrations/jira-mcp.md` **SOMENTE** com `-j`, `--allow-jira` ou chave Jira (`PROJ-123`).
