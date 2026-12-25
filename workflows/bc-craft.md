@@ -6,6 +6,7 @@ Carregado **sob demanda** no `/bc-craft [-s | -d] [-j] [--status] <demanda | PRO
 - Se chamado sem argumentos: interrompa no seletor de 2 linhas de `[SKILL_DIR]/SKILL.md` sem carregar arquivos extras.
 - Se `--status`: execute apenas a Seção 1 sem carregar `references/` ou `templates/`.
 - Ler `[SKILL_DIR]/references/engineering-rules.md` e `[SKILL_DIR]/references/books-routing.md` (carregar 1–2 `.nano.md` pertinentes).
+- Ler `[SKILL_DIR]/references/testing-e2e.md` **somente** se a demanda tocar fronteira crítica (rota pública, auth, pagamento, integração externa ou migration principal).
 - Ler `[SKILL_DIR]/integrations/jira-mcp.md` **somente** se houver `-j` ou chave Jira (`PROJ-123`).
 - Usar `[SKILL_DIR]/templates/01-plan.tpl.md` e `[SKILL_DIR]/templates/02-tasks.tpl.md`.
 
@@ -45,6 +46,7 @@ Execute estritamente nesta ordem — **nunca** salve resumos mutilados em disco:
      - Detalhamento técnico profundo (tipos, assinaturas, padrões, locks, timeouts)
      - Arquivos & Alvos exatos
      - Critérios **EARS** numerados (`EARS-01`, `EARS-02`... cobrindo `WHEN`, `WHILE`, `IF...THEN`)
+     - Marcação **`E2E`** (`Obrigatório — motivo` para fronteiras críticas ou `N/A — justificativa`) e **`Contrato / Schema`** (`N/A` ou compatibilidade/Expand-and-Contract)
      - Dependências (`Nenhuma` ou `Depende de TASK-XX`)
      - Comando exato de validação/teste no terminal
 5. **Persistência das Tarefas (`02-tasks.md`):**

@@ -1,13 +1,14 @@
 # Workflow `/bc-dev --auto` — Modo Agêntico (6 Etapas + Retomada Híbrida)
 
 Carregado **sob demanda** quando `--auto` está presente em `/bc-dev`:
-- `/bc-dev --auto PROJ-123 [-s | -d] [--allow-db] [--allow-git] [--allow-push] [--allow-jira]`
+- `/bc-dev --auto PROJ-123 [-s | -d] [--e2e] [--allow-db] [--allow-git] [--allow-push] [--allow-jira]`
 - `/bc-dev --auto "descrição da demanda" [-s | -d] [--allow-*]`
 - `/bc-dev --auto --resume [--allow-*]` *(retomada híbrida pós Modo Pessoa, falha em Circuit Breaker ou edição manual)*
 
 **Dependências sob demanda (carregar somente após validar argumentos):**
 - `[SKILL_DIR]/workflows/bc-craft.md` e templates de plano/tasks (Etapa 3, quando não for `--resume`).
 - `[SKILL_DIR]/references/engineering-rules.md` e `[SKILL_DIR]/references/books-routing.md`.
+- `[SKILL_DIR]/references/testing-e2e.md` **somente** se `--e2e` estiver ativo ou alguma task exigir `E2E: obrigatório`.
 - `[SKILL_DIR]/integrations/jira-mcp.md` **somente** se houver chave Jira (`PROJ-123`) ou `--allow-jira`.
 - `[SKILL_DIR]/templates/03-dev-log.tpl.md`.
 
@@ -53,7 +54,7 @@ Para cada task pendente:
 1. **Implementar:** Aplique alterações nos arquivos alvo seguindo `references/engineering-rules.md` (zero leaks, timeouts, locks, idempotência, Good Taste, Never Break Userspace).
    - Se houver migration/DDL: gere migration idempotente + script de rollback obrigatório antes e **inspecione o SQL gerado**. Só execute automaticamente se `--allow-db` estiver ativo, o host de destino for estritamente local (`localhost`, `127.0.0.1` ou container local) **E** o script for aditivo/seguro (sem `DROP`, `TRUNCATE`, `DELETE` sem `WHERE` ou `ALTER` destrutivo). Em host remoto (`dev` compartilhado, `staging`, `prod`) ou diante de SQL destrutivo fora de rollback explicitamente acionado pelo usuário, pause e peça confirmação em linha única exibindo o trecho SQL exato.
 2. **Testes EARS:** Escreva testes automatizados vinculando cada `EARS-XX` ao nome do teste.
-3. **Build & Testes Reais:** Execute build e testes no terminal real. Proibido simular.
+3. **Build & Testes Reais (+ Pre-Flight E2E):** Execute build e testes no terminal real. Se `--e2e` estiver ativo ou a task exigir `E2E: obrigatório` com runner no repo, rode o **Pre-Flight de Ambiente** (`references/testing-e2e.md`) antes do E2E — **falha de infraestrutura pausa como `- [!]` (`INFRA | Causa | Ação`) sem consumir tentativas do Circuit Breaker**. Proibido simular.
 4. **Se PASS:**
    - Registre comando e saída real em `03-dev-log.md`.
    - Atualize `02-tasks.md`: marque `- [x] [TASK-XX]` e atualize `progress: "X/Y"`.
@@ -76,10 +77,10 @@ Executada ao término do loop (sem disparo do Circuit Breaker):
 2. Inspecione `git diff --stat` e revise o diff gerado checando:
    - Zero debug logs residuais (`console.log`, `fmt.Println`, `Console.WriteLine` temporários).
    - Zero resource leaks, timeouts ausentes ou exceções engolidas (`references/engineering-rules.md`).
-   - Zero quebra de userspace / contratos públicos.
+   - Zero quebra de userspace / contratos públicos (OpenAPI/Swagger, GraphQL, `.proto`, DTOs de API, eventos de mensageria — campo removido, mudança de tipo ou novo obrigatório sem default bloqueia `✅ FINALIZADO` até haver versionamento ou Expand-and-Contract).
    - `.docs/brutal-crafter/`, `jira.local.json` e `.env` estritamente fora do stage/commits.
 3. Preencha em `03-dev-log.md` a **Matriz de Rastreabilidade**:
-   `| Origem no Card/Plano | Critério EARS | Teste Executado | PASS/FAIL |`
+   `| Origem | Critério EARS | Unit / Int | E2E | Contrato | Resultado |`
 4. Verifique se restou alguma task `[ ]`/`[!]` ou escopo fatiado em `Wave 2 — Backlog`.
 
 ---

@@ -36,9 +36,9 @@ verdict: "{{EM_ANDAMENTO|FINALIZADO|BLOQUEADO_PARCIAL}}"
 
 ### Matriz de Rastreabilidade (Definition of Done)
 
-| Origem (Card / Plano) | Critério EARS | Teste Executado | Resultado |
-| :--- | :--- | :--- | :---: |
-| `TASK-01 / 01-plan.md` | `EARS-01` | `{{NomeRealDoTeste}}` | `PASS` |
+| Origem (Card / Plano) | Critério EARS | Unit / Int | E2E | Contrato | Resultado |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| `TASK-01 / 01-plan.md` | `EARS-01` | `{{NomeRealDoTeste}}` | `{{PASS | N/A (motivo)}}` | `{{OK | N/A}}` | `PASS` |
 
 ---
 
@@ -58,7 +58,9 @@ verdict: "{{EM_ANDAMENTO|FINALIZADO|BLOQUEADO_PARCIAL}}"
 
 ## Evidências de Validação
 - Build: PASS (`{{comando}}`)
-- Testes: PASS (`{{X/X testes verdes cobrindo EARS-01..EARS-NN}}`)
+- Testes Unit/Int: PASS (`{{X/X testes verdes cobrindo EARS-01..EARS-NN}}`)
+- E2E: `{{PASS (comando) | N/A (justificativa)}}`
+- Contrato / Schema: `{{OK (compatível / Expand-and-Contract) | N/A}}`
 
 ## Riscos / Rollback
 - {{Estratégia de rollback ou N/A}}

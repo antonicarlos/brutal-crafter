@@ -3,7 +3,7 @@ name: bc-dev
 description: Brutal Crafter v3.0.0 — Execução hands-on real com testes EARS (padrão = executar), modo consultivo (--dry), Modo Agêntico 6 etapas (--auto) com Circuit Breaker e retomada híbrida (--resume). Acione via /bc-dev ou ao implementar tasks do workspace ativo.
 license: Apache-2.0
 metadata:
-  version: 3.0.1
+  version: 3.1.0
   delegates_to: brutal-crafter
 ---
 

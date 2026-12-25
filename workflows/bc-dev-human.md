@@ -1,7 +1,7 @@
 # Workflow `/bc-dev` (Modo Pessoa + `--resume` Híbrido)
 
 Carregado **sob demanda** quando o usuário invoca `/bc-dev` **sem** `--auto`:
-`/bc-dev [TASK-XX] [--dry] [--resume] [--allow-db] [--allow-git] [--allow-push] [--allow-jira]`
+`/bc-dev [TASK-XX] [--dry] [--resume] [--e2e] [--allow-db] [--allow-git] [--allow-push] [--allow-jira]`
 
 Executar código e testes reais é o **comportamento padrão** (não requer `-e`).
 
@@ -9,6 +9,7 @@ Executar código e testes reais é o **comportamento padrão** (não requer `-e`
 - Se chamado sem argumentos e sem `--resume`: execute apenas a Seção 0 (resumo do `.active` + caixa `bash`) sem carregar `references/` ou `templates/`.
 - Ler `[SKILL_DIR]/references/engineering-rules.md` (obrigatório antes de escrever código).
 - Ler `[SKILL_DIR]/references/books-routing.md` se houver dilema de concorrência, legado ou resiliência.
+- Ler `[SKILL_DIR]/references/testing-e2e.md` **somente** se `--e2e` estiver ativo ou a task exigir `E2E: obrigatório`.
 - Ler `[SKILL_DIR]/integrations/jira-mcp.md` **somente** se `--allow-jira` estiver ativo na conclusão final.
 - Usar `[SKILL_DIR]/templates/03-dev-log.tpl.md` para criar/atualizar `03-dev-log.md`.
 
@@ -58,6 +59,7 @@ Execute rigorosamente as 6 etapas abaixo:
    - Escreva/atualize testes automatizados vinculando explicitamente cada `EARS-01`, `EARS-02`... ao nome do teste (cobrindo `WHEN`, `WHILE` e `IF...THEN`).
 4. **Execução Real no Terminal (Proibido Simular):**
    - Execute o comando de build e o comando de validação da task no terminal real.
+   - Se `--e2e` estiver ativo **ou** a task exigir `E2E: obrigatório` e houver runner E2E no repositório, execute o **Pre-Flight de Ambiente** (`references/testing-e2e.md`) antes de rodar o E2E; falha de infra pausa como `- [!]` (`INFRA | Causa | Ação`) sem simular aprovação.
    - Capture a saída real (pass/fail, contagem de testes, mensagens de erro). **É terminantemente proibido** inventar ou resumir testes que não foram rodados.
 5. **Atualização Determinística de Estado (Se 100% Verde):**
    - Edite `02-tasks.md`: altere `- [ ] [TASK-XX]` (ou `- [!] [TASK-XX]`) para `- [x] [TASK-XX]` e atualize `progress: "X/Y"` no YAML frontmatter.
@@ -76,8 +78,8 @@ Execute rigorosamente as 6 etapas abaixo:
 
 Assim que todas as tasks de `02-tasks.md` estiverem `- [x]`:
 1. Execute a suíte completa de testes dos módulos afetados.
-2. Inspecione `git diff --stat` e valide higiene (zero debug logs residuais, zero resource leaks, zero quebra de userspace, `.docs/brutal-crafter/` + `jira.local.json` + `.env` fora do stage, checklist pré-merge de `references/engineering-rules.md`).
-3. Preencha em `03-dev-log.md` a **Matriz de Rastreabilidade DoD** (`Origem no Card/Plano | Critério EARS | Teste Executado | PASS/FAIL`) e o **Resumo para PR**.
+2. Inspecione `git diff --stat` e valide higiene (zero debug logs residuais, zero resource leaks, zero quebra de userspace / contratos públicos em OpenAPI, GraphQL, `.proto`, DTOs ou eventos — exigindo versionamento ou Expand-and-Contract se incompatível, `.docs/brutal-crafter/` + `jira.local.json` + `.env` fora do stage, checklist pré-merge de `references/engineering-rules.md`).
+3. Preencha em `03-dev-log.md` a **Matriz de Rastreabilidade DoD** (`Origem | Critério EARS | Unit / Int | E2E | Contrato | Resultado`) e o **Resumo para PR**.
 4. Emita o **Veredito Binário**:
    - **`✅ FINALIZADO`** — somente se 100% da matriz estiver verde com saída real de terminal e zero tasks em aberto.
    - **`⚠️ BLOQUEADO / PARCIAL`** — caso reste alguma falha, pendência ou Wave 2 não implementada.
