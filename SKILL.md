@@ -1,9 +1,9 @@
 ---
 name: brutal-crafter
 description: Engenharia pragmática ponta a ponta (Progressive Disclosure): auditoria Proof-of-Failure (/bc-x), arquitetura 4 Pilares + tasks EARS em disco + Jira idempotente (/bc-craft) e execução real hands-on ou agêntica com validação DoD (/bc-dev, --auto, --resume). Acione via /bc-x, /bc-craft, /bc-dev ou /brutal-crafter.
-license: CC-BY-4.0
+license: Apache-2.0
 metadata:
-  version: 3.0.0
+  version: 3.0.1
 ---
 
 # Brutal Crafter (`brutal-crafter` v3.0.0)
