@@ -14,10 +14,10 @@ Resolva o caminho base na ordem abaixo — **nunca** assuma que `agent-rules-boo
 
 ---
 
-## 2. Política de Leitura em 2 Camadas
+## 2. Política de Leitura
 
-1. **Camada 1 (Padrão Obrigatório):** Ler **apenas** o arquivo `.nano.md` (< 50 linhas) dos 1 ou 2 livros estritamente ligados ao problema atual.
-2. **Camada 2 (Escalação Excepcional):** Abrir `.mini.md` ou `.md` completo **somente** quando houver um dilema arquitetural complexo não resolvido pelo resumo `.nano.md` (tipicamente em modo `-d`).
+1. **Padrão Obrigatório:** Ler **apenas** o arquivo `.nano.md` (< 50 linhas) dos 1 ou 2 livros estritamente ligados ao problema atual.
+2. **Acervo Completo Opcional:** O repositório distribui apenas os resumos `.nano.md` para manter a instalação enxuta. Se o usuário configurar `BRUTAL_CRAFTER_BOOKS_DIR` apontando para um acervo externo com arquivos estendidos, eles podem ser consultados apenas em dilemas arquiteturais complexos (modo `-d`).
 3. **Proibição Absoluta:** Nunca carregar todos os 14 livros simultaneamente na janela de contexto.
 
 ---
