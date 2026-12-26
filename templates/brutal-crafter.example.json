@@ -1,0 +1,18 @@
+{
+  "commands": {
+    "build": "",
+    "test_unit": "",
+    "test_e2e": "",
+    "lint": "",
+    "typecheck": "",
+    "migrate": ""
+  },
+  "language": {
+    "chat_lang": "pt-BR",
+    "code_lang": "en"
+  },
+  "tone": "brutal",
+  "profiles": {
+    "local": ["--allow-db", "--allow-git", "--e2e"]
+  }
+}
