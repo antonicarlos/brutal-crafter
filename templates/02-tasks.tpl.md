@@ -26,6 +26,8 @@ progress: "0/0"
   - `EARS-01`: WHEN {{evento de disparo}}, o {{sistema}} SHALL {{comportamento esperado}}.
   - `EARS-02`: WHILE {{estado do sistema}}, o {{sistema}} SHALL {{comportamento contínuo}}.
   - `EARS-03`: IF {{erro, timeout ou condição anômala}}, THEN o {{sistema}} SHALL {{recuperação graciosa}}.
+- **🌐 E2E:** `{{Obrigatório — motivo | N/A — justificativa}}`
+- **📜 Contrato / Schema:** `{{N/A | OpenAPI/GraphQL/Proto/DTO/Evento — compatível ou Expand-and-Contract}}`
 - **🔗 Dependências:** {{Nenhuma | Depende de TASK-XX | Desbloqueia TASK-YY}}
 - **🧪 Comando de Validação:** `{{comando exato de build/teste para esta task}}`
 

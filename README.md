@@ -24,7 +24,7 @@
 - **Modo `-d` Forense sem Teto Artificial:** fases de até 5 tasks com **Checklist Forense Obrigatório de 6 Eixos de Pontos Cegos** e upgrade `-s` ➔ `-d` preservando chaves Jira `[KEY-XXXX]` e tasks `[x]`.
 - **Modo Agêntico (`/bc-dev --auto`) + Retomada Híbrida (`--resume`):** pipeline de 6 etapas com Gate de Ambiguidade, Pre-Flight, Loop com Circuit Breaker (3 tentativas), Auditoria Independente DoD (Matriz de Rastreabilidade) e Veredito Binário (`✅ FINALIZADO` ou `⚠️ BLOQUEADO / PARCIAL`).
 - **Segurança *Deny-by-Default* + Hard-Blocks:** seguro por padrão; `--allow-db` restrito a migrations aditivas/seguras em banco estritamente local; `--allow-git` com stage explícito (sem `git add .`/`-A` e sem `.docs/`/`jira.local.json`/`.env`); `--allow-push` válido no Modo Pessoa (última task) ou `--auto` somente com `✅ FINALIZADO`.
-- **100% Portável (`CC-BY-4.0`):** zero IDs corporativos hardcoded; Jira MCP configurado via env vars ou JSON local gitignored (`templates/jira.example.json`) com sync idempotente por checkpoint incremental.
+- **100% Portável (`Apache-2.0`):** zero IDs corporativos hardcoded; Jira MCP configurado via env vars ou JSON local gitignored (`templates/jira.example.json`) com sync idempotente por checkpoint incremental.
 
 > [!WARNING]
 > **Breaking Changes (v2.3.0 ➔ v3.0.0):**
@@ -153,4 +153,4 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1 -All
 
 - Consulte [ESTRUTURA.md](ESTRUTURA.md) para a árvore completa da v3.0.0.
 - A base de 14 livros em `agent-rules-books/` é carregada sob demanda via [references/books-routing.md](references/books-routing.md) (apenas `.nano.md` < 50 linhas) com fallback silencioso para [references/engineering-rules.md](references/engineering-rules.md).
-- Skill distribuída sob licença **CC-BY-4.0** (100% portável, zero segredos ou metadados corporativos).
+- Skill distribuída sob licença **Apache-2.0** (100% portável, zero segredos ou metadados corporativos).

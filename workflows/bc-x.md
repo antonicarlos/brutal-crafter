@@ -17,6 +17,7 @@ Priorize sempre **inspeção nativa rápida e cirúrgica**. **É proibido** exec
 1. **Modo `--diff` (combinável com `[caminho]`, ex: `/bc-x -s --diff src/Billing`):**
    - Inspecione exclusivamente alterações locais via `git status -sb`, `git diff` (unstaged) e `git diff --cached` (staged) — restringindo com `-- <caminho>` sempre que um `[caminho]` for informado. Se não houver diff no working tree, compare contra a branch base (`git diff origin/HEAD...HEAD [-- <caminho>]` ou `git diff HEAD~1 [-- <caminho>]`).
    - Leia o contexto imediato ao redor dos hunks modificados para validar locks, fechamento de recursos e contratos afetados.
+   - **Checagem de Contrato & Schema (*Never Break Userspace*):** se o diff tocar OpenAPI/Swagger, GraphQL, `.proto`, DTOs públicos ou eventos de mensageria, sinalize remoção de campo, mudança de tipo ou novo campo obrigatório sem default como **`P0`** (ou `P1` se houver mitigation parcial), exigindo versionamento ou *Expand-and-Contract*.
 2. **Modo `[caminho]` ou Repositório Completo:**
    - Mapeie a estrutura com comandos nativos (`find`, `rg`/`grep`, leitura direta) ignorando `node_modules`, `.git`, `dist`, `build`, `bin`, `obj`, `vendor`, `.venv`, lockfiles e binários.
    - Foque os pontos nevrálgicos primeiro: conexões/pools de banco, transações, migrations, arquivos de configuração, controllers/handlers HTTP, clientes externos (HTTP/gRPC/Redis), workers e consumers de fila.

@@ -104,7 +104,7 @@ install_skill_suite() {
   # Remove comandos legados da v2.x se presentes
   for legacy in "${LEGACY_COMMANDS[@]}"; do
     if [[ -L "$base_dir/$legacy" ]] || [[ -e "$base_dir/$legacy" ]]; then
-      rm -rf "$base_dir/$legacy"
+      rm -rf "${base_dir:?}/${legacy:?}"
       info "Comando legado removido: $base_dir/$legacy"
     fi
   done
@@ -345,9 +345,9 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ "$OPT_ALL" == "false" && "$OPT_GEMINI" == "false" && "$OPT_CLAUDE" == "false" && "$OPT_OPENCODE" == "false" && "$OPT_CODEX" == "false" && "$OPT_PROJECT" == "false" && "$OPT_CURSOR" == "false" && "$OPT_WINDSURF" == "false" && "$OPT_COPILOT" == "false" && "$OPT_CLINE" == "false" && "$OPT_AIDER" == "false" && "$OPT_CONTINUE" == "false" && -z "$OPT_TARGET" ]]; then
-  ([[ -d "$HOME/.antigravity" ]] || [[ -d "$HOME/.gemini" ]]) && OPT_GEMINI=true
+  { [[ -d "$HOME/.antigravity" ]] || [[ -d "$HOME/.gemini" ]]; } && OPT_GEMINI=true
   [[ -d "$HOME/.claude" ]] && OPT_CLAUDE=true
-  ([[ -d "$HOME/.config/opencode" ]] || [[ -d "$HOME/.opencode" ]]) && OPT_OPENCODE=true
+  { [[ -d "$HOME/.config/opencode" ]] || [[ -d "$HOME/.opencode" ]]; } && OPT_OPENCODE=true
   [[ -d "$HOME/.codex" ]] && OPT_CODEX=true
 
   if [[ "$OPT_GEMINI" == "false" && "$OPT_CLAUDE" == "false" && "$OPT_OPENCODE" == "false" ]]; then
