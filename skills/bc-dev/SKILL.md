@@ -1,15 +1,15 @@
 ---
 name: bc-dev
-description: Brutal Crafter v3.1.0 — Execução hands-on real com testes EARS (padrão = executar), modo consultivo (--dry), Modo Agêntico 6 etapas (--auto) com Circuit Breaker e retomada híbrida (--resume). Acione via /bc-dev ou ao implementar tasks do workspace ativo.
+description: Brutal Crafter v3.2.0 — Execução hands-on real com testes EARS (padrão = executar), modo consultivo (--dry), Modo Agêntico 6 etapas (--auto) com Circuit Breaker e retomada híbrida (--resume). Acione via /bc-dev ou ao implementar tasks do workspace ativo.
 license: Apache-2.0
 metadata:
-  version: 3.1.0
+  version: 3.2.0
   delegates_to: brutal-crafter
 ---
 
 # `/bc-dev` — Roteador de Execução (Modo Pessoa & Modo Agêntico)
 
-Wrapper fino de delegação para o núcleo `brutal-crafter` v3.1.0. **Proibido implementar ou alterar código de memória sem ler os arquivos abaixo.**
+Wrapper fino de delegação para o núcleo `brutal-crafter` v3.2.0. **Proibido implementar ou alterar código de memória sem ler os arquivos abaixo.**
 
 ## Protocolo de Roteamento
 

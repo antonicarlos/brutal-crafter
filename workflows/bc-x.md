@@ -1,9 +1,10 @@
 # Workflow `/bc-x` — Auditoria de Codebase com Proof-of-Failure
 
-Carregado **sob demanda** quando o usuário invoca `/bc-x [-s | -d] [--diff] [caminho]`.
+Carregado **sob demanda** quando o usuário invoca `/bc-x [-s | -d] [--diff] [--base <branch>] [--pr <numero>] [--focus obs|security|perf|arch] [--rca] [caminho]`.
 
 **Dependências sob demanda (carregar somente após validar argumentos):**
 - Se chamado sem argumentos: interrompa no seletor de 2 linhas de `[SKILL_DIR]/SKILL.md` sem carregar arquivos extras.
+- Se `--rca`: delegue imediatamente para `[SKILL_DIR]/workflows/bc-rca.md` (pipeline científico em 5 passos).
 - Ler `[SKILL_DIR]/references/engineering-rules.md` (critérios de varredura).
 - Ler `[SKILL_DIR]/references/books-routing.md` (carregar 1–2 `.nano.md` pertinentes se `[RULES_BOOKS_DIR]` existir).
 - Usar `[SKILL_DIR]/templates/00-audit.tpl.md` ao gravar `00-audit.md`.
@@ -17,6 +18,10 @@ Priorize sempre **inspeção nativa rápida e cirúrgica**. **É proibido** exec
 1. **Modo `--diff` (combinável com `[caminho]`, ex: `/bc-x -s --diff src/Billing`):**
    - Inspecione exclusivamente alterações locais via `git status -sb`, `git diff` (unstaged) e `git diff --cached` (staged) — restringindo com `-- <caminho>` sempre que um `[caminho]` for informado. Se não houver diff no working tree, compare contra a branch base (`git diff origin/HEAD...HEAD [-- <caminho>]` ou `git diff HEAD~1 [-- <caminho>]`).
    - Leia o contexto imediato ao redor dos hunks modificados para validar locks, fechamento de recursos e contratos afetados.
+   - **Flags adicionais de escopo:**
+     - `--base <branch>`: compara contra `<branch>...HEAD` em vez de `origin/HEAD...HEAD`.
+     - `--pr <numero>`: coleta diff do PR/MR via `gh pr diff <numero>` / `glab mr diff <numero>` (read-only).
+     - `--focus obs|security|perf|arch`: prioriza o eixo solicitado sem descartar `P0` críticos encontrados no caminho.
    - **Checagem de Contrato & Schema (*Never Break Userspace*):** se o diff tocar OpenAPI/Swagger, GraphQL, `.proto`, DTOs públicos ou eventos de mensageria, sinalize remoção de campo, mudança de tipo ou novo campo obrigatório sem default como **`P0`** (ou `P1` se houver mitigation parcial), exigindo versionamento ou *Expand-and-Contract*.
 2. **Modo `[caminho]` ou Repositório Completo:**
    - Mapeie a estrutura com comandos nativos (`find`, `rg`/`grep`, leitura direta) ignorando `node_modules`, `.git`, `dist`, `build`, `bin`, `obj`, `vendor`, `.venv`, lockfiles e binários.
