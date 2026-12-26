@@ -63,14 +63,14 @@ Execute rigorosamente as 6 etapas abaixo:
    - Capture a saída real (pass/fail, contagem de testes, mensagens de erro). **É terminantemente proibido** inventar ou resumir testes que não foram rodados.
 5. **Atualização Determinística de Estado (Se 100% Verde):**
    - Edite `02-tasks.md`: altere `- [ ] [TASK-XX]` (ou `- [!] [TASK-XX]`) para `- [x] [TASK-XX]` e atualize `progress: "X/Y"` no YAML frontmatter.
-   - Registre arquivos alterados, comandos executados e evidência real em `03-dev-log.md`.
+   - Registre arquivos alterados, comandos executados e evidência real em `03-dev-log.md` e faça append de `task_passed` em `events.jsonl` (ISO-8601 UTC; `references/observability.md`).
    - Se `--allow-git` (ou `--allow-push`) estiver ativo e em branch de feature (`feat/<slug>`), faça stage **somente dos arquivos explícitos de código/migration/teste alterados** (**PROIBIDO** `git add .`, `git add -A` e **PROIBIDO** commitar `.docs/brutal-crafter/`, `jira.local.json` ou `.env`) e crie commit em Conventional Commits (ex: `feat(PROJ-123): ...` ou `feat(slug): ...`).
    - **Se `--allow-push` foi informado em uma task intermediária** (ainda restando tasks `[ ]` ou `[!]` na fase/wave atual): execute apenas o commit (`--allow-git`), **não** dê push prematuro e avise em 1 linha que o push só ocorre ao concluir a entrega com veredito `✅ FINALIZADO`.
 6. **Tratamento de Falha (Se Build ou Testes Falharem):**
    - **Nunca** marque `- [x]`.
    - Atualize a task em `02-tasks.md` para `- [!]` com erro em linha única logo abaixo do título:
      `> Bloqueio: Localização | Causa-Raiz | Correção sugerida`
-   - Registre o erro real em `03-dev-log.md`.
+   - Registre o erro real em `03-dev-log.md` e faça append de `task_failed` em `events.jsonl` (ISO-8601 UTC).
 
 ---
 

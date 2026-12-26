@@ -56,14 +56,14 @@ Para cada task pendente:
 2. **Testes EARS:** Escreva testes automatizados vinculando cada `EARS-XX` ao nome do teste.
 3. **Build & Testes Reais (+ Pre-Flight E2E):** Execute build e testes no terminal real. Se `--e2e` estiver ativo ou a task exigir `E2E: obrigatório` com runner no repo, rode o **Pre-Flight de Ambiente** (`references/testing-e2e.md`) antes do E2E — **falha de infraestrutura pausa como `- [!]` (`INFRA | Causa | Ação`) sem consumir tentativas do Circuit Breaker**. Proibido simular.
 4. **Se PASS:**
-   - Registre comando e saída real em `03-dev-log.md`.
+   - Registre comando e saída real em `03-dev-log.md` e faça append de `task_passed` em `events.jsonl` (ISO-8601 UTC; `references/observability.md`).
    - Atualize `02-tasks.md`: marque `- [x] [TASK-XX]` e atualize `progress: "X/Y"`.
    - Se `--allow-git` (ou `--allow-push`) estiver ativo em `feat/<slug>`, faça stage **somente dos arquivos explícitos de código/migration/teste alterados** (**PROIBIDO** `git add .`, `git add -A` e **PROIBIDO** commitar `.docs/brutal-crafter/`, `jira.local.json` ou `.env`) e crie commit atômico em Conventional Commits (ex: `feat(PROJ-123): implementa validacao HMAC`).
 5. **Circuit Breaker (Máximo 3 Tentativas por Task):**
-   - Se build ou testes falharem, diagnostique a causa-raiz real e tente corrigir (Tentativa 2/3, depois 3/3).
+   - Se build ou testes falharem, diagnostique a causa-raiz real, faça append de `task_failed` em `events.jsonl` e tente corrigir (Tentativa 2/3, depois 3/3).
    - Se a mesma task **falhar 3 vezes seguidas**:
      1. **Aborte o loop imediatamente** (não avance para tasks seguintes nem empilhe gambiarras).
-     2. Marque `- [!] [TASK-XX]` em `02-tasks.md` com erro em linha única (`Localização | Causa-Raiz | 3 Tentativas`).
+     2. Marque `- [!] [TASK-XX]` em `02-tasks.md` com erro em linha única (`Localização | Causa-Raiz | 3 Tentativas`) e registre `circuit_breaker_tripped` em `events.jsonl`.
      3. Registre as 3 tentativas e evidências reais em `03-dev-log.md` com `verdict: "BLOQUEADO_PARCIAL"`.
      4. Pule direto para a Etapa 6 emitindo **`⚠️ BLOQUEADO / PARCIAL`** e devolvendo controle ao humano com comandos prontos (`/bc-dev TASK-XX` ou `/bc-dev --auto --resume`).
 
@@ -87,7 +87,7 @@ Executada ao término do loop (sem disparo do Circuit Breaker):
 
 ## Etapa 6 — Veredito Binário & Handoff
 
-1. **Veredito Estritamente Binário** (gravado em `03-dev-log.md` e exibido em destaque):
+1. **Veredito Estritamente Binário** (gravado em `03-dev-log.md`, com `dod_verdict` + `refs_loaded` em `events.jsonl`, e exibido em destaque):
    - **`✅ FINALIZADO`** — permitido **SOMENTE** se 100% da Matriz de Rastreabilidade estiver `PASS` com saída real de terminal, todas as tasks planejadas estiverem `- [x]` e sem Wave 2 pendente bloqueando o aceite.
    - **`⚠️ BLOQUEADO / PARCIAL`** — obrigatório se houve Circuit Breaker, qualquer teste `FAIL`, bloqueio de permissão (`--allow-db` pendente) ou itens deixados em `Wave 2 — Backlog` (liste exatamente o que faltou/falhou).
 2. **Resumo Pronto para PR:** Entregue bloco markdown conciso (o que foi feito, evidências reais de build/testes, riscos/rollback).

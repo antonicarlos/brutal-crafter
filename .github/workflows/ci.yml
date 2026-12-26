@@ -65,6 +65,7 @@ jobs:
       - name: Validate JSON and TOML syntax
         run: |
           python3 -m json.tool templates/jira.example.json > /dev/null
+          python3 -m json.tool templates/brutal-crafter.example.json > /dev/null
           python3 - <<'PY'
           import glob, tomllib
           for path in sorted(glob.glob("commands/*.toml")):

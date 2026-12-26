@@ -40,6 +40,23 @@ verdict: "{{EM_ANDAMENTO|FINALIZADO|BLOQUEADO_PARCIAL}}"
 | :--- | :--- | :--- | :---: | :---: | :---: |
 | `TASK-01 / 01-plan.md` | `EARS-01` | `{{NomeRealDoTeste}}` | `{{PASS | N/A (motivo)}}` | `{{OK | N/A}}` | `PASS` |
 
+### Visibilidade & Operação (Observabilidade)
+
+| Item | Status (`OK` \| `N/A — justificativa`) | Evidência |
+| :--- | :---: | :--- |
+| Logs estruturados (zero `console.log`/`print`) | `{{OK \| N/A — motivo}}` | `{{arquivo/campo}}` |
+| Zero PII / segredos em logs | `{{OK \| N/A — motivo}}` | `{{allowlist}}` |
+| Métricas RED & cardinalidade controlada | `{{OK \| N/A — motivo}}` | `{{métrica/labels}}` |
+| Propagação `traceparent` / `correlation_id` | `{{OK \| N/A — motivo}}` | `{{header/fila}}` |
+| Healthchecks (`/health/live` vs `/health/ready`) | `{{OK \| N/A — motivo}}` | `{{endpoint}}` |
+| Smoke query / telemetria `events.jsonl` | `{{OK \| N/A — motivo}}` | `{{events.jsonl}}` |
+
+### Checklist de Release / Pós-Deploy / Rollback
+- **Estratégia de Rollout / Feature Flag:** `{{direto | flag X | canário}}`
+- **Métricas dos primeiros 15 min:** `{{error rate, p95/p99, saturação}}`
+- **Comando exato de Smoke Check:** `{{comando real}}`
+- **Comando exato de Rollback (código + migration):** `{{comando real}}`
+
 ---
 
 ## 3. Veredito Binário

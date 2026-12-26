@@ -20,6 +20,7 @@ Quando invocado com `/bc-craft --status`:
    - Slug ativo, `jira_source` (se houver) e progresso real (`X/Y`).
    - Tabela compacta agrupada por Fase com ID, Jira Key (ou `PENDENTE`), Título e Estado (`[x]`, `[ ]`, `[!]`).
    - Se houver task `[!]`, exiba o erro em linha única registrado.
+   - Se `events.jsonl` existir no workspace ativo, exiba resumo compacto (tempo total, falhas por task e último bloqueio). Se não existir, ignore silenciosamente.
 3. Encerre com bloco ```bash``` Zero-Placeholder pronto para retomar a próxima task `[!]` ou `[ ]` (Modo Pessoa e `/bc-dev --auto --resume`).
 
 ---
