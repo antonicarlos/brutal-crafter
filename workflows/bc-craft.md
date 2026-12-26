@@ -7,7 +7,7 @@ Carregado **sob demanda** no `/bc-craft [-s | -d] [-j] [--from-audit P0,P1] [--s
 - Se `--status`: execute apenas a Seção 1 sem carregar `references/` ou `templates/`.
 - Ler `[SKILL_DIR]/references/engineering-rules.md` e `[SKILL_DIR]/references/books-routing.md` (carregar 1–2 `.nano.md` pertinentes).
 - Ler `[SKILL_DIR]/references/testing-e2e.md` **somente** se a demanda tocar fronteira crítica (rota pública, auth, pagamento, integração externa ou migration principal).
-- Ler `[SKILL_DIR]/integrations/jira-mcp.md` **somente** se houver `-j` ou chave Jira (`PROJ-123`).
+- Ler `[SKILL_DIR]/integrations/trackers/jira-mcp.md` (ou provedor `-t`) **somente** se houver `-j`, `-t` ou chave Jira (`PROJ-123`).
 - Usar `[SKILL_DIR]/templates/01-plan.tpl.md` e `[SKILL_DIR]/templates/02-tasks.tpl.md`.
 
 ---
@@ -30,7 +30,7 @@ Quando invocado com `/bc-craft --status`:
 Execute estritamente nesta ordem — **nunca** salve resumos mutilados em disco:
 
 1. **Intake Jira ou Auditoria (`--from-audit` Condicional):**
-   - Se a entrada contiver chave de card Jira (ex: `PROJ-123`), carregue `[SKILL_DIR]/integrations/jira-mcp.md` e leia título, descrição, comentários recentes, critérios de aceite e subtasks antes de planejar.
+   - Se a entrada contiver chave de card Jira (ex: `PROJ-123`), carregue `[SKILL_DIR]/integrations/trackers/jira-mcp.md` (ou provedor informado via `-t`) e leia título, descrição, comentários recentes, critérios de aceite e subtasks antes de planejar.
    - Se `--from-audit <severidades>` (ex: `P0,P1`) estiver presente, leia `00-audit.md` do workspace `.active` e transforme **apenas** os achados das severidades informadas em escopo de `01-plan.md` e tasks EARS em `02-tasks.md` (sem copiar/colar manualmente).
 2. **Planejamento Arquitetural:**
    - Estruture nos **4 Pilares obrigatórios**: `🎯 1. Problema Real`, `💡 2. Solução Recomendada`, `⚠️ 3. Riscos e Armadilhas`, `🚀 4. Melhorias e Evolução`.
@@ -38,7 +38,8 @@ Execute estritamente nesta ordem — **nunca** salve resumos mutilados em disco:
    - Inclua **Mini-ADR** documentando a decisão adotada e as alternativas descartadas pelo filtro YAGNI.
 3. **Persistência do Plano (`01-plan.md`):**
    - Crie `[WORKSPACE_DIR]/YYYYMMDD-<slug>/` (slug curto em kebab-case).
-   - Atualize `[WORKSPACE_DIR]/.active` contendo **apenas** `YYYYMMDD-<slug>`.
+   - Atualize `[WORKSPACE_DIR]/.active` contendo **apenas** `YYYYMMDD-<slug>` e, se em repositório Git, registre o mapeamento branch sanitizada → slug em `[WORKSPACE_DIR]/.active-branches.json` (fallback silencioso para `.active` em workspaces v3.x).
+   - Com `--promote-docs` explícito ao concluir entrega: promova o Mini-ADR relevante para `docs/adr/YYYYMMDD-<slug>.md` e *gotchas* reais para `AGENTS.md` / `CONVENTIONS.md`. Sem a flag, nada é escrito fora de `[WORKSPACE_DIR]/`.
    - Grave **`01-plan.md` completo** seguindo `[SKILL_DIR]/templates/01-plan.tpl.md`.
 4. **Decomposição em Tarefas Atômicas:**
    - Ancore cada task no `01-plan.md` e no código real do repositório (verifique caminhos existentes antes de nomear arquivos).
@@ -55,7 +56,7 @@ Execute estritamente nesta ordem — **nunca** salve resumos mutilados em disco:
 5. **Persistência das Tarefas (`02-tasks.md`):**
    - Grave **`02-tasks.md` completo** seguindo `[SKILL_DIR]/templates/02-tasks.tpl.md` com YAML frontmatter (`slug`, `created_at`, `mode`, `plan_ref`, `jira_source`, `jira_project`, `progress`) e tag `[JIRA: PENDENTE]` nas tasks novas.
 6. **Sync Jira Idempotente (Condicional `-j`):**
-   - Se `-j` estiver presente, execute a Seção 3 de `[SKILL_DIR]/integrations/jira-mcp.md` (criação card a card com checkpoint incremental em `02-tasks.md`).
+   - Se `-j` ou `-t <jira|github|linear|gitlab>` estiver presente (`-j` é alias de `-t jira`), execute o provedor correspondente em `[SKILL_DIR]/integrations/trackers/` (criação card a card com checkpoint incremental em `02-tasks.md`).
    - Se `/bc-craft -j` for chamado **sem** nova demanda, sincronize diretamente o `02-tasks.md` do workspace `.active`.
 7. **Apresentação Sequencial em Tela (3 Blocos):**
    - **Bloco 1:** Plano Arquitetural + caminho salvo (`[WORKSPACE_DIR]/YYYYMMDD-<slug>/01-plan.md`).

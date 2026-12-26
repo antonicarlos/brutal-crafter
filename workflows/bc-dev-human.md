@@ -10,7 +10,7 @@ Executar código e testes reais é o **comportamento padrão** (não requer `-e`
 - Ler `[SKILL_DIR]/references/engineering-rules.md` (obrigatório antes de escrever código).
 - Ler `[SKILL_DIR]/references/books-routing.md` se houver dilema de concorrência, legado ou resiliência.
 - Ler `[SKILL_DIR]/references/testing-e2e.md` **somente** se `--e2e` estiver ativo ou a task exigir `E2E: obrigatório`.
-- Ler `[SKILL_DIR]/integrations/jira-mcp.md` **somente** se `--allow-jira` estiver ativo na conclusão final.
+- Ler `[SKILL_DIR]/integrations/trackers/jira-mcp.md` **somente** se `--allow-jira` estiver ativo na conclusão final.
 - Usar `[SKILL_DIR]/templates/03-dev-log.tpl.md` para criar/atualizar `03-dev-log.md`.
 
 ---
@@ -85,7 +85,7 @@ Assim que todas as tasks de `02-tasks.md` estiverem `- [x]`:
    - **`⚠️ BLOQUEADO / PARCIAL`** — caso reste alguma falha, pendência ou Wave 2 não implementada.
 5. Ações opt-in pós-veredito:
    - `--allow-push`: implica `--allow-git`; ao emitir veredito **`✅ FINALIZADO`** na Auditoria DoD da última task pendente, executa `git push -u origin <feature-branch>` (respeitando Hard-Blocks de branch protegida e proibição absoluta de `--force`).
-   - `--allow-jira`: carrega `[SKILL_DIR]/integrations/jira-mcp.md` e posta o resumo de `03-dev-log.md` como comentário (sem transicionar para *Done*).
+   - `--allow-jira`: carrega `[SKILL_DIR]/integrations/trackers/jira-mcp.md` e posta o resumo de `03-dev-log.md` como comentário (sem transicionar para *Done*).
 
 ---
 
