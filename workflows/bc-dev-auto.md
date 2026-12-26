@@ -9,7 +9,7 @@ Carregado **sob demanda** quando `--auto` está presente em `/bc-dev`:
 - `[SKILL_DIR]/workflows/bc-craft.md` e templates de plano/tasks (Etapa 3, quando não for `--resume`).
 - `[SKILL_DIR]/references/engineering-rules.md` e `[SKILL_DIR]/references/books-routing.md`.
 - `[SKILL_DIR]/references/testing-e2e.md` **somente** se `--e2e` estiver ativo ou alguma task exigir `E2E: obrigatório`.
-- `[SKILL_DIR]/integrations/jira-mcp.md` **somente** se houver chave Jira (`PROJ-123`) ou `--allow-jira`.
+- `[SKILL_DIR]/integrations/trackers/jira-mcp.md` **somente** se houver chave Jira (`PROJ-123`) ou `--allow-jira`.
 - `[SKILL_DIR]/templates/03-dev-log.tpl.md`.
 
 ---
@@ -21,7 +21,7 @@ Carregado **sob demanda** quando `--auto` está presente em `/bc-dev`:
    - Se ambos existirem: **pule direto para a Etapa 2 (Pre-Flight)** e retome na primeira task `- [!]` ou `- [ ]`, **pulando intactas todas as tasks `- [x]`** (independentemente de terem sido feitas via Modo Pessoa ou manualmente).
    - Se `.active` ou `02-tasks.md` não existirem: aborte em linha única (`WORKSPACE | Nenhum 02-tasks.md ativo para --resume | Informe uma demanda ou chave Jira com /bc-dev --auto`).
 2. **Rota Nova Demanda / Card Jira:**
-   - Se recebeu chave Jira (`PROJ-123`), carregue `[SKILL_DIR]/integrations/jira-mcp.md` e leia descrição, comentários recentes, critérios de aceite e subtasks.
+   - Se recebeu chave Jira (`PROJ-123`), carregue `[SKILL_DIR]/integrations/trackers/jira-mcp.md` e leia descrição, comentários recentes, critérios de aceite e subtasks.
    - **Gate de Ambiguidade:** Avalie se há contradição direta ou ausência de regra crítica de negócio/contrato externo que não possa ser inferida do código existente.
    - Se houver ambiguidade bloqueante: **pause imediatamente** e faça no máximo **3 perguntas bloqueantes objetivas**. É estritamente proibido inventar regra de negócio no escuro.
 
@@ -93,7 +93,7 @@ Executada ao término do loop (sem disparo do Circuit Breaker):
 2. **Resumo Pronto para PR:** Entregue bloco markdown conciso (o que foi feito, evidências reais de build/testes, riscos/rollback).
 3. **Ações Opt-In Pós-Veredito (Sob Hard-Blocks):**
    - **`--allow-push`:** Implica `--allow-git`. Execute `git push -u origin <feature-branch>` ao concluir a entrega **somente** se o veredito final da Auditoria DoD for `✅ FINALIZADO` e a branch não for `main`/`master`/`develop`/`prod` (nunca `--force`).
-   - **`--allow-jira`:** Carregue `[SKILL_DIR]/integrations/jira-mcp.md` e poste o resumo de `03-dev-log.md` como comentário no card. Nunca transicione para *Done* automaticamente.
+   - **`--allow-jira`:** Carregue `[SKILL_DIR]/integrations/trackers/jira-mcp.md` e poste o resumo de `03-dev-log.md` como comentário no card. Nunca transicione para *Done* automaticamente.
 4. **Rodapé Copy-Paste (Zero-Placeholder):**
    - Se `✅ FINALIZADO`: `/bc-x --diff` e `/bc-craft --status`.
    - Se `⚠️ BLOQUEADO / PARCIAL`: comando exato do Modo Pessoa para destravar a task específica (`/bc-dev TASK-XX`) + comando exato de retomada (`/bc-dev --auto --resume` com as flags aplicáveis).

@@ -73,3 +73,6 @@ jobs:
                   tomllib.load(fh)
               print(f"OK: {path}")
           PY
+
+      - name: Run deterministic contract evals
+        run: python3 tests/evals/run_evals.py

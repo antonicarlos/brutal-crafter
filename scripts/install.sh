@@ -62,7 +62,57 @@ show_help() {
   echo -e "  -s, --symlink          Cria links simbólicos (ideal para desenvolvimento da skill)"
   echo -e "  --copy                 Cópia física limpa dos módulos essenciais (padrão)"
   echo -e "  -u, --uninstall        Desinstala a skill e comandos dos agentes selecionados"
+  echo -e "  --doctor               Valida integridade da skill, .gitignore, SKILL.md e trackers"
   echo -e "  -h, --help             Exibe esta ajuda"
+}
+
+run_doctor() {
+  local fail=0
+  if [[ ! -f "$REPO_ROOT/SKILL.md" ]]; then
+    error "SKILL.md | Ausente em $REPO_ROOT | Restaurar SKILL.md na raiz"
+    fail=1
+  else
+    local lines
+    lines=$(wc -l < "$REPO_ROOT/SKILL.md")
+    if (( lines >= 120 )); then
+      error "SKILL.md | $lines linhas (limite < 120) | Enxugar SKILL.md delegando para workflows/references"
+      fail=1
+    else
+      success "SKILL.md OK ($lines linhas)"
+    fi
+  fi
+
+  for dir in "${MODULAR_DIRS[@]}"; do
+    if [[ ! -d "$REPO_ROOT/$dir" ]]; then
+      error "$dir | Diretório obrigatório ausente | Restaurar $dir/"
+      fail=1
+    fi
+  done
+
+  if [[ -f "$REPO_ROOT/.gitignore" ]]; then
+    for pat in ".docs/brutal-crafter/" "jira.local.json"; do
+      if ! grep -qF "$pat" "$REPO_ROOT/.gitignore"; then
+        error ".gitignore | Padrão obrigatório ausente: $pat | Adicionar $pat em .gitignore"
+        fail=1
+      fi
+    done
+  else
+    error ".gitignore | Arquivo ausente | Criar .gitignore protegendo .docs/brutal-crafter/ e jira.local.json"
+    fail=1
+  fi
+
+  local extra_skills
+  extra_skills=$(find "$REPO_ROOT" -mindepth 2 -name 'SKILL.md' | grep -Ev "$REPO_ROOT/skills/bc-(x|craft|dev)/SKILL\.md$" || true)
+  if [[ -n "$extra_skills" ]]; then
+    error "SKILL.md | Arquivos duplicados encontrados: $extra_skills | Remover ou renomear para INDEX.md"
+    fail=1
+  fi
+
+  if (( fail != 0 )); then
+    exit 1
+  fi
+  success "brutal-crafter --doctor: OK (arquitetura, .gitignore e escopo de SKILL.md saudáveis)"
+  exit 0
 }
 
 validate_source() {
@@ -339,6 +389,7 @@ while [[ $# -gt 0 ]]; do
     --copy) OPT_SYMLINK=false; shift ;;
     -t|--target) OPT_TARGET="$2"; shift 2 ;;
     -u|--uninstall) OPT_UNINSTALL=true; shift ;;
+    --doctor) run_doctor ;;
     -h|--help) show_help; exit 0 ;;
     *) error "Opção desconhecida: $1"; show_help; exit 1 ;;
   esac
