@@ -1,6 +1,6 @@
 ---
 name: bc-craft
-description: Brutal Crafter v3.0.0 — Planejamento arquitetural (4 Pilares + IN/OUT SCOPE + Mini-ADR + 6 Eixos no -d) e decomposição em tasks atômicas EARS em .docs/brutal-crafter/YYYYMMDD-<slug>/ com sync Jira idempotente (-j) e painel (--status). Acione via /bc-craft ou ao planejar e fatiar demandas.
+description: Brutal Crafter v3.1.0 — Planejamento arquitetural (4 Pilares + IN/OUT SCOPE + Mini-ADR + 6 Eixos no -d) e decomposição em tasks atômicas EARS em .docs/brutal-crafter/YYYYMMDD-<slug>/ com sync Jira idempotente (-j) e painel (--status). Acione via /bc-craft ou ao planejar e fatiar demandas.
 license: Apache-2.0
 metadata:
   version: 3.1.0
@@ -9,7 +9,7 @@ metadata:
 
 # `/bc-craft` — Roteador de Planejamento & Decomposição
 
-Wrapper fino de delegação para o núcleo `brutal-crafter` v3.0.0. **Proibido planejar ou decompor tasks de memória sem ler os arquivos abaixo.**
+Wrapper fino de delegação para o núcleo `brutal-crafter` v3.1.0. **Proibido planejar ou decompor tasks de memória sem ler os arquivos abaixo.**
 
 ## Protocolo de Roteamento
 

@@ -1,6 +1,6 @@
 ---
 name: bc-x
-description: Brutal Crafter v3.0.0 — Auditoria Proof-of-Failure de codebase, subdiretório ou diff local (--diff) com severidade P0-P3 e persistência em .docs/brutal-crafter/YYYYMMDD-<slug>/00-audit.md. Acione via /bc-x ou ao solicitar auditoria técnica de riscos.
+description: Brutal Crafter v3.1.0 — Auditoria Proof-of-Failure de codebase, subdiretório ou diff local (--diff) com severidade P0-P3 e persistência em .docs/brutal-crafter/YYYYMMDD-<slug>/00-audit.md. Acione via /bc-x ou ao solicitar auditoria técnica de riscos.
 license: Apache-2.0
 metadata:
   version: 3.1.0
@@ -9,7 +9,7 @@ metadata:
 
 # `/bc-x` — Roteador de Auditoria Proof-of-Failure
 
-Wrapper fino de delegação para o núcleo `brutal-crafter` v3.0.0. **Proibido executar auditoria de memória sem ler os arquivos abaixo.**
+Wrapper fino de delegação para o núcleo `brutal-crafter` v3.1.0. **Proibido executar auditoria de memória sem ler os arquivos abaixo.**
 
 ## Protocolo de Roteamento
 
