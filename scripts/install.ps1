@@ -29,6 +29,7 @@ param(
     [switch]$Symlink,
     [switch]$Copy,
     [switch]$Uninstall,
+    [switch]$Doctor,
     [switch]$Help
 )
 
@@ -73,6 +74,44 @@ Opções:
 }
 
 if ($Help) { Show-HelpMessage; exit 0 }
+if ($Doctor) {
+    $fail = $false
+    $skillPath = Join-Path $RepoRoot "SKILL.md"
+    if (-not (Test-Path $skillPath)) {
+        Write-Err "SKILL.md | Ausente em $RepoRoot | Restaurar SKILL.md na raiz"
+        $fail = $true
+    } else {
+        $lineCount = (Get-Content $skillPath).Count
+        if ($lineCount -ge 120) {
+            Write-Err "SKILL.md | $lineCount linhas (limite < 120) | Enxugar SKILL.md delegando para workflows/references"
+            $fail = $true
+        } else {
+            Write-Success "SKILL.md OK ($lineCount linhas)"
+        }
+    }
+    foreach ($dir in $ModularDirs) {
+        if (-not (Test-Path (Join-Path $RepoRoot $dir))) {
+            Write-Err "$dir | Diretório obrigatório ausente | Restaurar $dir/"
+            $fail = $true
+        }
+    }
+    $gi = Join-Path $RepoRoot ".gitignore"
+    if (Test-Path $gi) {
+        $giContent = Get-Content $gi -Raw
+        foreach ($pat in @(".docs/brutal-crafter/", "jira.local.json")) {
+            if ($giContent -notmatch [regex]::Escape($pat)) {
+                Write-Err ".gitignore | Padrão ausente: $pat | Adicionar $pat em .gitignore"
+                $fail = $true
+            }
+        }
+    } else {
+        Write-Err ".gitignore | Arquivo ausente | Criar .gitignore"
+        $fail = $true
+    }
+    if ($fail) { exit 1 }
+    Write-Success "brutal-crafter -Doctor: OK"
+    exit 0
+}
 if ($Antigravity) { $Gemini = $true }
 if ($Roo) { $Cline = $true }
 if ($Local) { $Project = $true }
