@@ -32,6 +32,14 @@ jobs:
             exit 1
           fi
 
+      - name: Verify root SKILL.md is under 120 lines
+        run: |
+          lines=$(wc -l < SKILL.md)
+          if (( lines >= 120 )); then
+            echo "SKILL.md has $lines lines (must be < 120)"
+            exit 1
+          fi
+
       - name: Verify .nano.md files are under 50 lines
         run: |
           fail=0
