@@ -1,6 +1,6 @@
 # Workflow `/bc-craft` — Planejamento Arquitetural + Decomposição em Tasks
 
-Carregado **sob demanda** no `/bc-craft [-s | -d] [-j] [--status] <demanda | PROJ-123>` e invocado pela Etapa 3 de `workflows/bc-dev-auto.md`.
+Carregado **sob demanda** no `/bc-craft [-s | -d] [-j] [--from-audit P0,P1] [--status] <demanda | PROJ-123>` e invocado pela Etapa 3 de `workflows/bc-dev-auto.md`.
 
 **Dependências sob demanda (carregar somente após validar argumentos):**
 - Se chamado sem argumentos: interrompa no seletor de 2 linhas de `[SKILL_DIR]/SKILL.md` sem carregar arquivos extras.
@@ -28,7 +28,9 @@ Quando invocado com `/bc-craft --status`:
 
 Execute estritamente nesta ordem — **nunca** salve resumos mutilados em disco:
 
-1. **Intake Jira (Condicional):** Se a entrada contiver chave de card Jira (ex: `PROJ-123`), carregue `[SKILL_DIR]/integrations/jira-mcp.md` e leia título, descrição, comentários recentes, critérios de aceite e subtasks antes de planejar.
+1. **Intake Jira ou Auditoria (`--from-audit` Condicional):**
+   - Se a entrada contiver chave de card Jira (ex: `PROJ-123`), carregue `[SKILL_DIR]/integrations/jira-mcp.md` e leia título, descrição, comentários recentes, critérios de aceite e subtasks antes de planejar.
+   - Se `--from-audit <severidades>` (ex: `P0,P1`) estiver presente, leia `00-audit.md` do workspace `.active` e transforme **apenas** os achados das severidades informadas em escopo de `01-plan.md` e tasks EARS em `02-tasks.md` (sem copiar/colar manualmente).
 2. **Planejamento Arquitetural:**
    - Estruture nos **4 Pilares obrigatórios**: `🎯 1. Problema Real`, `💡 2. Solução Recomendada`, `⚠️ 3. Riscos e Armadilhas`, `🚀 4. Melhorias e Evolução`.
    - Defina tabela explícita `✅ IN SCOPE` vs `❌ OUT OF SCOPE` (Bounded Context).
